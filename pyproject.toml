@@ -1,0 +1,39 @@
+[project]
+name = "kyutai-stt"
+version = "0.1.0"
+description = "Real-time French speech-to-text transcription with Kyutai STT"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "accelerate>=1.12.0",
+    "audio-recorder-streamlit>=0.0.10",
+    "language-tool-python>=3.2.2",
+    "numpy>=2.3.5",
+    "pydantic>=2.12.5",
+    "scipy>=1.17.0",
+    "streamlit>=1.53.1",
+    "streamlit-webrtc>=0.64.5",
+    "torch>=2.10.0",
+    "transformers>=5.1.0",
+]
+
+[project.scripts]
+kyutai-stt = "kyutai_stt.app:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.0.0",
+    "ruff>=0.14.0",
+    "mypy>=1.19.0",
+]
+
+
+[tool.uv.sources]
+torch = [
+    { index = "pytorch-cpu" },
+]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
